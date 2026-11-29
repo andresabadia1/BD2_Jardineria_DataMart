@@ -1,0 +1,55 @@
+﻿Id;Dimension;Prueba;Tipo;Esperado;Obtenido;Resultado
+C01;Completitud;Clientes con nombre, ciudad o país vacío en DimCliente;Critica;0.00;0.00;PASA
+C02;Completitud;Productos con nombre o categoría vacío en DimProducto;Critica;0.00;0.00;PASA
+C03;Completitud;Empleados con nombre o email vacío en DimEmpleado;Critica;0.00;0.00;PASA
+C04;Completitud;Productos sin precio de proveedor (margen no calculable);Informativa;0.00;10.00;ADVERTENCIA
+C05;Completitud;Líneas de venta sin costo registrado (margen no calculable);Informativa;0.00;29.00;ADVERTENCIA
+C06;Completitud;Líneas de venta entregadas sin días de entrega;Informativa;0.00;11.00;ADVERTENCIA
+H01;Origen;Líneas de detalle sin pedido en la base origen;Informativa;0.00;0.00;PASA
+H02;Origen;Parejas (ID_pedido, numero_linea) repetidas en el origen;Informativa;0.00;15.00;ADVERTENCIA
+H03;Origen;Nombres de cliente repetidos en el origen;Informativa;0.00;1.00;ADVERTENCIA
+I01;Integridad;Hechos sin cliente en DimCliente;Critica;0.00;0.00;PASA
+I02;Integridad;Hechos sin producto en DimProducto;Critica;0.00;0.00;PASA
+I03;Integridad;Hechos sin empleado en DimEmpleado;Critica;0.00;0.00;PASA
+I04;Integridad;Hechos sin fecha en DimTiempo;Critica;0.00;0.00;PASA
+I05;Integridad;Hechos sin estado en DimEstadoPedido;Critica;0.00;0.00;PASA
+I06;Integridad;Productos de la dimensión sin ninguna venta;Informativa;0.00;129.00;ADVERTENCIA
+I07;Integridad;Clientes de la dimensión sin ninguna venta;Informativa;0.00;17.00;ADVERTENCIA
+N01;Negocio;Unidades del producto más vendido (esperado EA1: 961);Critica;961.00;961.00;PASA
+N02;Negocio;El producto más vendido es Thymus Vulgaris (1 = sí);Critica;1.00;1.00;PASA
+N03;Negocio;Productos de la categoría con más productos (esperado EA1: 154);Critica;154.00;154.00;PASA
+N04;Negocio;La categoría con más productos es Ornamentales (1 = sí);Critica;1.00;1.00;PASA
+N05;Negocio;Total de productos del catálogo (esperado EA1: 276);Critica;276.00;276.00;PASA
+N06;Negocio;Año con mayor valor de ventas (esperado EA1: 2008);Critica;2008.00;2008.00;PASA
+N07;Negocio;"Ventas 2008, todos los estados (EA1 dice 118558; el script EA2 decía 112030)";Informativa;118558.00;118558.00;PASA
+N08;Negocio;Ventas 2008 sin pedidos rechazados (EA1 dice 96535);Informativa;96535.00;96535.00;PASA
+R01;Conciliación;Líneas de pedido: origen vs FactVentas;Critica;318.00;318.00;PASA
+R02;Conciliación;Importe total (cantidad x precio): origen vs FactVentas;Critica;217738.00;217738.00;PASA
+R03;Conciliación;Unidades totales: origen vs FactVentas;Critica;8540.00;8540.00;PASA
+R04;Conciliación;Pedidos distintos con líneas: origen vs FactVentas;Critica;102.00;102.00;PASA
+R05;Conciliación;Clientes: origen vs DimCliente;Critica;36.00;36.00;PASA
+R06;Conciliación;Productos: origen vs DimProducto;Critica;276.00;276.00;PASA
+R07;Conciliación;Empleados: origen vs DimEmpleado;Critica;31.00;31.00;PASA
+R08;Conciliación;Líneas de pedido: Staging (ext) vs FactVentas;Critica;318.00;318.00;PASA
+S01;Consistencia;TotalVenta distinto de Cantidad x PrecioUnidad (tolerancia 0.01);Critica;0.00;0.00;PASA
+S02;Consistencia;MargenTotal distinto de TotalVenta - CostoTotal;Critica;0.00;0.00;PASA
+S03;Consistencia;Líneas con DiasEntrega negativo;Critica;0.00;0.00;PASA
+S04;Consistencia;Pedidos con fecha de entrega anterior a la fecha del pedido (Staging);Critica;0.00;0.00;PASA
+S05;Consistencia;Textos con caracteres mal codificados (Ã, Â) en clientes y productos;Critica;0.00;0.00;PASA
+S06;Consistencia;Textos con espacios sobrantes (inicio, fin o dobles) en clientes y productos;Critica;0.00;0.00;PASA
+S07;Consistencia;Países distintos en DimCliente (revisar si hay variantes de un mismo país);Informativa;0.00;0.00;PASA
+U01;Unicidad;ID_cliente duplicado en DimCliente;Critica;0.00;0.00;PASA
+U02;Unicidad;ID_producto duplicado en DimProducto;Critica;0.00;0.00;PASA
+U03;Unicidad;CodigoProducto duplicado en DimProducto;Critica;0.00;0.00;PASA
+U04;Unicidad;ID_empleado duplicado en DimEmpleado;Critica;0.00;0.00;PASA
+U05;Unicidad;ID_detalle_pedido duplicado en FactVentas;Critica;0.00;0.00;PASA
+U06;Unicidad;Pareja (ID_pedido, NumeroLinea) repetida en FactVentas;Informativa;0.00;15.00;ADVERTENCIA
+U07;Unicidad;Nombres de cliente repetidos en DimCliente;Informativa;0.00;1.00;ADVERTENCIA
+V01;Validez;Líneas con cantidad menor o igual a 0;Critica;0.00;0.00;PASA
+V02;Validez;Líneas con precio por unidad negativo;Critica;0.00;0.00;PASA
+V03;Validez;Productos con precio de venta menor o igual a 0;Critica;0.00;0.00;PASA
+V04;Validez;Productos con stock negativo;Critica;0.00;0.00;PASA
+V05;Validez;Clientes con límite de crédito negativo;Critica;0.00;0.00;PASA
+V06;Validez;Emails de empleados con formato inválido;Critica;0.00;0.00;PASA
+V07;Validez;Estados de pedido distintos de Entregado, Pendiente y Rechazado;Informativa;0.00;0.00;PASA
+V08;Validez;Productos con precio de venta menor al precio del proveedor;Informativa;0.00;0.00;PASA

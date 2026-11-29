@@ -1,0 +1,6 @@
+# Archivos temporales y de trabajo
+*.tmp
+*.rar
+SQLQuery*.sql
+~$*
+Thumbs.db
