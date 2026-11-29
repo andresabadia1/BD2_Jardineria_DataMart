@@ -2,11 +2,11 @@
 
 Repositorio con todas las evidencias del proyecto de la base de datos Jardinería, incluidas las pruebas de verificación de calidad de datos.
 
-**Autor:** Daiver Andrés Abadia Romaña
-**Institución:** Institución Universitaria Digital de Antioquia
-**Materia:** Bases de Datos II
-**Tutora:** Carolina Márquez
-**Motor de base de datos:** SQL Server 2016 o superior (SSMS)
+**Autor:** Daiver Andrés Abadia Romaña  
+**Institución:** Institución Universitaria Digital de Antioquia  
+**Materia:** Bases de Datos II  
+**Tutora:** Carolina Márquez  
+**Motor de base de datos:** SQL Server 2016 o superior (SSMS)  
 
 ## Estructura del repositorio
 
